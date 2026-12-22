@@ -53,7 +53,8 @@ jobs:
           cd "$work"
           touch .nojekyll
           printf '%s\n' '<!doctype html><meta charset="utf-8"><title>Liuwa Pod audio</title><p>Audio files for <a href="https://liuwa.co.zm/pod/">Liuwa Pod</a>. Episodes are also archived as releases of this repository.' > index.html
-          ls *.mp3 | sort | head -n -60 | xargs -r rm -f
+          # a Pages site holds about 1 GB; older episodes play from liuwa-pod-audio-1 and -2 (the feed uses this store for the newest 40)
+          ls *.mp3 | sort | head -n -45 | xargs -r rm -f
           (ls *.png 2>/dev/null || true) | sort | head -n -60 | xargs -r rm -f
           git init -q -b audio
           git config user.name "github-actions[bot]"
